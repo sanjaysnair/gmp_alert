@@ -1,0 +1,238 @@
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --border: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --green: #34d399;
+  --red: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem 0;
+  color: var(--text);
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 0 0 1rem 0;
+  font-size: 0.95rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.last-updated,
+.refresh-info {
+  margin: 0;
+}
+
+.countdown {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.refresh-btn {
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.refresh-btn:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.15);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.banner.error {
+  background: rgba(248, 113, 113, 0.15);
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.banner.error button {
+  background: var(--red);
+  color: #fff;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem;
+  color: var(--muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  flex: 1;
+}
+
+.ipo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.ipo-table th,
+.ipo-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.ipo-table th {
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ipo-table tbody tr:hover {
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.ipo-table .rank {
+  color: var(--muted);
+  font-weight: 600;
+  width: 2rem;
+}
+
+.ipo-table .company {
+  min-width: 180px;
+}
+
+.ipo-table .company strong {
+  display: block;
+}
+
+.ipo-table .symbol {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.ipo-table .gmp {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ipo-table .profit {
+  font-weight: 700;
+  color: var(--green);
+}
+
+.status {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+}
+
+.status-open {
+  background: rgba(52, 211, 153, 0.2);
+  color: var(--green);
+}
+
+.status-upcoming {
+  background: rgba(56, 189, 248, 0.2);
+  color: var(--accent);
+}
+
+.status-closed {
+  background: rgba(148, 163, 184, 0.2);
+  color: var(--muted);
+}
+
+.footer {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.footer p {
+  margin: 0.5rem 0;
+}
+
+.footer a {
+  color: var(--accent);
+}
+
+.footer code {
+  background: var(--surface);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+@media (max-width: 900px) {
+  .ipo-table th:nth-child(n+6),
+  .ipo-table td:nth-child(n+6) {
+    display: none;
+  }
+
+  .ipo-table th:nth-child(1),
+  .ipo-table td:nth-child(1) {
+    display: none;
+  }
+}
